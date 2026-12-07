@@ -82,6 +82,7 @@ cycleTicks = time * (1 + otherExtractors * 0.5)
 - `time` 为周期 tick，最小 1。
 - `min_height` 与 `max_height` 是连续原木数的下限与上限，构造时保证 `max_height >= min_height`。
 - `min_leaves` 与 `max_leaves` 是树叶数的下限与上限，构造时保证 `max_leaves >= min_leaves`。
+- 已内置 Ecologics 枫树配方 `extraction/compat/ecologics/maple.json`，树干同时匹配 `ecologics:maple_log` 与 `ecologics:sappy_maple_log`，树叶覆盖四种颜色，输出 15 mB `ecologics:maple_sap`。
 
 字段含义、判定细节、产量公式、脚本写法与兼容约定见 `docs/tree_sap_extractor.md`。
 

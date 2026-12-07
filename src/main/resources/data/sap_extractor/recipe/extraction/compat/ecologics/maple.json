@@ -1,0 +1,29 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "ecologics"
+    }
+  ],
+  "type": "sap_extractor:extraction",
+  "log": [
+    "ecologics:maple_log",
+    "ecologics:sappy_maple_log"
+  ],
+  "leaves": [
+    "ecologics:red_maple_leaves",
+    "ecologics:orange_maple_leaves",
+    "ecologics:yellow_maple_leaves",
+    "ecologics:green_maple_leaves"
+  ],
+  "soil": "#sap_extractor:tree_soil",
+  "fluid": {
+    "id": "ecologics:maple_sap",
+    "amount": 15
+  },
+  "time": 500,
+  "min_height": 6,
+  "max_height": 16,
+  "min_leaves": 6,
+  "max_leaves": 48
+}

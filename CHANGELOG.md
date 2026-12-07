@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.1.0
+
+Adds Ecologics maple support. Existing worlds need no migration.
+
+- New extraction recipe `extraction/compat/ecologics/maple.json`, gated by `neoforge:mod_loaded` for `ecologics`, producing 15 mB of `ecologics:maple_sap` per 500 ticks.
+- The trunk matches both `ecologics:maple_log` and `ecologics:sappy_maple_log`. Ecologics replaces part of the trunk with sappy logs through its tree decorator, so a single-id recipe would break the height count wherever the two meet.
+- All four foliage variants are accepted: `red_maple_leaves`, `orange_maple_leaves`, `yellow_maple_leaves` and `green_maple_leaves`.
+- Height thresholds follow the generated trunk of 7 to 11 blocks: `min_height` 6, `max_height` 16, `min_leaves` 6, `max_leaves` 48.
+- No tag change was needed. `ecologics:maple_logs` is part of `minecraft:logs_that_burn`, which is already covered by `#minecraft:logs` in `sap_extractor:tree_logs`.
+- Maple sap is the raw fluid. Boiling it into Maple Syrup is still Ecologics' own cauldron chain; this mod only adds the extraction step.
+
 ## 1.0.1-hotfix
 
 Fixes two crafting recipes that were wrong in 1.0.0. No world data changes, safe to drop into an existing save.

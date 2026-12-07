@@ -41,10 +41,12 @@ The status line shows one of: closed, no valid tree, no container below, fluid m
 - 原版 8 种树：橡木、云杉、白桦、丛林、金合欢、深色橡木、樱桃、红树。丛林产出胶乳，其余产出树汁。
 - 匠魂 4 种史莱姆树：天空木、绿心木、血菌木、末影菌木。
 - Integrated Dynamics 门瑞欧：产出 10 mB 门瑞欧树脂。
+- Ecologics 枫树：产出 15 mB 枫糖浆原液 `ecologics:maple_sap`，带汁原木与四种枫叶都能识别。
 
 - 8 vanilla trees: oak, spruce, birch, jungle, acacia, dark oak, cherry, mangrove. Jungle yields latex, the rest yield tree sap.
 - 4 Tinkers' Construct slime trees: skyroot, greenheart, bloodshroom, enderbark.
 - Integrated Dynamics menril: 10 mB Menril Resin.
+- Ecologics maple: 15 mB `ecologics:maple_sap`. Both plain and sappy logs are accepted, along with all four leaf colours.
 
 ## 数据包 / Datapack
 

@@ -119,6 +119,7 @@ cycleTime = max(1, round(time * (1 + otherExtractors * 0.5)))
 - 8 个原版树种配方：橡木、云杉、白桦、丛林、金合欢、深色橡木、樱桃、红树。除丛林产出 30 mB 胶乳外，其余产出 15 mB 树汁。
 - `extraction/compat/tconstruct` 下的 4 个史莱姆树配方：血菌木、末影菌木、绿心木、天空木，各产出 15 mB 对应史莱姆流体，`soil` 指定 `#sap_extractor:tconstruct_soil`，只认黏液土壤。
 - `extraction/compat/integrateddynamics` 下的门瑞欧配方：`log` 为 `["integrateddynamics:menril_log", "integrateddynamics:menril_log_filled"]`，一条覆盖普通与富集原木，产出 10 mB 门瑞欧树脂。
+- `extraction/compat/ecologics` 下的枫树配方：`log` 为 `["ecologics:maple_log", "ecologics:sappy_maple_log"]`，`leaves` 为四种颜色枫叶的 id 数组，`fluid` 为 15 mB `ecologics:maple_sap`，`min_height` 6，`max_height` 16，`min_leaves` 6，`max_leaves` 48。
 
 全部配方都位于 `sap_extractor` 命名空间，配方 id 由 `data/sap_extractor/recipe` 之后的路径决定。
 
@@ -138,6 +139,10 @@ Create 的兼容配方都在 `data/sap_extractor/recipe/compat/create`，全部�
 门瑞欧树脂只有一条配方 `data/sap_extractor/recipe/extraction/compat/integrateddynamics/menril.json`，`log` 写 `["integrateddynamics:menril_log", "integrateddynamics:menril_log_filled"]`，`leaves` 写 `integrateddynamics:menril_leaves`，`fluid` 10 mB，`time` 500，并带 `neoforge:mod_loaded` 条件。用数组而不是单个方块 id 是因为 `tree_menril` 的 `trunk_provider` 是加权随机，普通原木权重 10、富集原木权重 1，树干会混排；单方块配方会让连通搜索和柱高统计在交界处断开。没有借用 `#integrateddynamics:menril_logs`，是因为那个标签还包含去皮原木、木头与去皮木头，玩家可以搭假树骗过判定。主标签把两个方块 id 以 `required: false` 加入 `tree_logs`，把 `integrateddynamics:drying_basin` 与 `integrateddynamics:mechanical_drying_basin` 加入 `containers`。缺少 `tree_logs` 条目时，采集器右键门瑞欧原木不会出现放置状态。
 
 门瑞欧树由 `integrateddynamics:tree_menril` 生成，主干高度 5 到 9 格，底座与顶部各有十字加粗段，连续原木数为 8 到 12 格，树冠半径 2、固定 5 层。中心列从底座到加粗段顶端保持连续，采集器贴在中心列或加粗段侧面的原木上都能通过连通搜索回到主干底部。10 mB 的基础产量在这个树干尺寸下每周期产出约 53 到 65 mB，与原版树种持平。
+
+Ecologics 枫树只有一条配方 `data/sap_extractor/recipe/extraction/compat/ecologics/maple.json`，`log` 写 `["ecologics:maple_log", "ecologics:sappy_maple_log"]`，`leaves` 写四种颜色枫叶的 id 数组，`fluid` 为 15 mB `ecologics:maple_sap`，`time` 500，并带 `neoforge:mod_loaded` 条件。双原木是因为 `green_maple_tree`、`red_maple_tree`、`orange_maple_tree`、`yellow_maple_tree` 都带 `ecologics:sappy_log_decorator`，按 0.75 的概率把主干上的原木替换成 `ecologics:sappy_maple_log`；单 id 配方会在普通原木与带汁原木交界处断开柱高统计和连通搜索，和门瑞欧的混排问题相同。四种树叶都要写进数组，因为四套 feature 只差 `foliage_provider` 的方块 id。树干由 `minecraft:fancy_trunk_placer` 生成，`base_height` 7、`height_rand_a` 3、`height_rand_b` 2，实际高度 7 到 11 格，因此 `min_height` 取 6 留一格容错，`max_height` 取 16。树冠是 `fancy_foliage_placer`，`height` 3、`offset` 2、`radius` 4，`min_leaves` 取 6，`max_leaves` 取 48，产量稳定在每周期 45 到 60 mB。
+
+`tree_logs` 不需要追加条目。Ecologics 把 `ecologics:maple_logs` 写进了 `minecraft:logs_that_burn`，而 `#minecraft:logs` 已经包含该标签，采集器可以直接贴在枫木上。输出选择 `ecologics:maple_sap` 而不是 `ecologics:maple_syrup`，因为前者才是树上滴下的原液，后者在 Ecologics 里由枫糖浆桶倒入加热炼药锅煮沸后装瓶得到，提取器只负责补上“从树上取汁”这一段。
 
 ## 标签
 
