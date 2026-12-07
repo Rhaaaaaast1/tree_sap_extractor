@@ -25,7 +25,7 @@
 
 `tree_sap` 与 `latex` 都是可放置的源流体，各自注册源状态、流动状态、液体方块与桶。流体参数为密度 1200、黏度 1800、温度 300、流动 `tickRate` 15、每格衰减 2 级、扩散距离 3 格、不可转换成源、不能乘船。液体方块无掉落物，抗爆 100。
 
-加工链路：胶乳桶无序合成 9 个橡胶；9 个橡胶与橡胶块互转；橡胶烧炼为硫化橡胶；9 个硫化橡胶与硫化橡胶块互转；瓶装树汁在烟熏炉 100 tick 加工为糖，经验 0.35。糖的产出使用 `sap_extractor:smoking` 配方类型，成品带上 `sap_extractor:from_sap_bottle` 组件，玩家取出时返还空玻璃瓶。装有 Create 时还有三条注液配方：玻璃瓶加 250 mB 树汁得到瓶装树汁，桶加 1000 mB 树汁得到树汁桶，桶加 1000 mB 胶乳得到胶乳桶。
+加工链路：4 个玻璃瓶加 1 个树汁桶无序合成 4 个瓶装树汁，1 个胶乳桶无序合成 4 个橡胶，两者都靠桶物品的 `craftRemainder` 返还空桶；9 个橡胶与橡胶块互转；橡胶烧炼为硫化橡胶；9 个硫化橡胶与硫化橡胶块互转；瓶装树汁在烟熏炉 100 tick 加工为糖，经验 0.35。糖的产出使用 `sap_extractor:smoking` 配方类型，成品带上 `sap_extractor:from_sap_bottle` 组件，玩家取出时返还空玻璃瓶。装有 Create 时还有三条注液配方：玻璃瓶加 250 mB 树汁得到瓶装树汁，桶加 1000 mB 树汁得到树汁桶，桶加 1000 mB 胶乳得到胶乳桶。
 
 ## 树判定
 
@@ -186,4 +186,4 @@ JEI 的 `树汁提取器` 类别按固定布局展示：顶部三个树叶格、
 ./gradlew runClient
 ```
 
-产物位于 `build/libs/sap_extractor-1.0.0.jar`。Java 工具链为 21，NeoForge 版本由 `gradle.properties` 的 `neo_version` 指定。
+产物位于 `build/libs/sap_extractor-1.0.1-hotfix.jar`。Java 工具链为 21，NeoForge 版本由 `gradle.properties` 的 `neo_version` 指定。

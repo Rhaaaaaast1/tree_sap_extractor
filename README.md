@@ -43,7 +43,8 @@ cycleTicks = time * (1 + otherExtractors * 0.5)
 - `sap_extractor:fluid_basin`：1000 mB 流体盆，铁块石切获得。
 - `sap_extractor:tree_sap` 与 `sap_extractor:latex`：可放置流体，带源流体、流动流体、放置方块和桶。
 - 瓶装树汁、树汁桶、胶乳桶、橡胶、橡胶块、硫化橡胶、硫化橡胶块。
-- 胶乳桶无序合成 9 个橡胶，9 个橡胶合成橡胶块，橡胶烧炼为硫化橡胶，9 个硫化橡胶合成硫化橡胶块。
+- 4 个玻璃瓶加 1 个树汁桶无序合成 4 个瓶装树汁，空桶返还。
+- 1 个胶乳桶无序合成 4 个橡胶，空桶返还；9 个橡胶合成橡胶块，橡胶烧炼为硫化橡胶，9 个硫化橡胶合成硫化橡胶块。
 - 装有 Create 时可用注液配方：玻璃瓶加 250 mB 树汁得到瓶装树汁，桶加 1000 mB 树汁或胶乳得到对应桶。
 - 瓶装树汁可烟熏为糖，完成时返还空玻璃瓶。
 - 玻璃瓶右键装有树汁的容器会消耗 250 mB 并装入瓶中，和玻璃瓶取水一致。
@@ -100,7 +101,7 @@ cycleTicks = time * (1 + otherExtractors * 0.5)
 ./gradlew runClient
 ```
 
-产物位于 `build/libs/sap_extractor-1.0.0.jar`。
+产物位于 `build/libs/sap_extractor-1.0.1-hotfix.jar`。
 
 ## 限制
 

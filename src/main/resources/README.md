@@ -1,6 +1,6 @@
 # Tree Sap Extractor / 树液采集器
 
-NeoForge 1.21.1 · 版本 1.0.0
+NeoForge 1.21.1 · 版本 1.0.1-hotfix
 
 ## 材质来源 / Texture credits
 
